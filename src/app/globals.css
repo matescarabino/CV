@@ -157,8 +157,8 @@ a:hover {
 .content {
     display: flex;
     flex-direction: column;
-    gap: 22px;
-    padding: 20px 46px 0;
+    gap: 18px;
+    padding: 18px 46px 0;
 }
 
 .sheet:last-child .content {

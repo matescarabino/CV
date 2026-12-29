@@ -43,8 +43,9 @@ export interface CVData {
 const image = "/assets/images/profile.webp";
 const finalProjectUrl = "PDFs/ProyectoFinal_ScarabinoMateo.pdf";
 const bootcampCertificateUrl = "PDFs/Certificado_RR.pdf";
-const hittTechnologies = ["React", "Next.js", "TypeScript", "Tailwind CSS", "Prisma", "PostgreSQL", "OpenAI", "Gemini"];
+const hittTechnologies = ["React", "Next.js", "TypeScript", "Tailwind CSS", "Prisma", "PostgreSQL", "Claude Code"];
 const radiumTechnologies = ["TypeScript", "Node.js", "React", "Next.js", "PostgreSQL", "SQL Server", "MongoDB"];
+const laJuntadaTechnologies = ["React", "Next.js", "TypeScript", "Tailwind CSS", "PostgreSQL", "Supabase", "Firebase"];
 const profileLinks: Row[] = [
   {
     label: "LinkedIn",
@@ -112,6 +113,7 @@ export const cvDataEs: CVData = {
         role: "Producto propio, desarrollado con IA",
         description:
           "App para que grupos de amigos registren sus juntadas, con asistencias, fotos y rankings. En revisión para Play Store.",
+        technologies: laJuntadaTechnologies,
       },
     ],
   },
@@ -246,6 +248,7 @@ export const cvDataEn: CVData = {
         role: "My own product, built with AI",
         description:
           "App for groups of friends to log their get-togethers, with attendance, photos and rankings. Under review for the Play Store.",
+        technologies: laJuntadaTechnologies,
       },
     ],
   },
