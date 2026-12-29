@@ -4,7 +4,7 @@
 
 ### Perfil Laboral
 
-Ingeniero en Sistemas Informáticos con más de 3 años de experiencia como desarrollador web fullstack, especializado y apasionado por el desarrollo backend. Cuento con capacidad para ejecutar proyectos end to end, desde el diseño y la planificación hasta la puesta en marcha e implementación. Me destaco por la resolución de problemas, la creatividad y la iniciativa para enfrentar desafíos técnicos. Busco proyectos que me desafíen técnicamente y me permitan seguir creciendo profesionalmente, aportando valor en equipos interdisciplinarios.
+Ingeniero en Sistemas Informáticos con más de 4 años de experiencia como desarrollador web full stack. Llevo proyectos de punta a punta e integro IA en los productos y en mi forma de trabajar.
 
 Abrir [https://matescarabino.github.io/CV/](https://matescarabino.github.io/CV/) para ver el CV en el navegador.
 
@@ -14,3 +14,6 @@ Abrir [https://matescarabino.github.io/CV/](https://matescarabino.github.io/CV/)
 - TypeScript
 - Tailwind CSS
 
+## PDF
+
+`npm run build` compila el sitio y genera `CV-Scarabino.pdf` (español) y `CV-Scarabino-EN.pdf` (inglés) a partir de las mismas páginas. No se editan a mano: cada deploy los regenera. Con `npm run dev` los PDF no existen, así que el botón de descarga no funciona. Si el contenido no entra en las dos hojas, el build falla.

@@ -1,421 +1,316 @@
-export interface CVData {
-  profile: {
-    name: string;
-    role: string;
-    role2: string;
-    birthDate: string;
-    location: string;
-    image: string;
-    contact: {
-      email: string;
-      phone: string;
-      linkedin: string;
-      github: string;
-    };
-    technologies: string[];
-    languages: {
-      name: string;
-      items: {
-        level: string;
-        details: string[];
-      }[];
-    }[];
-  };
-  sections: {
-    profile: {
-      title: string;
-      content: string;
-    };
-    education: {
-      title: string;
-      items: {
-        title: string;
-        time: string;
-        institution: string;
-        link?: {
-          url: string;
-          text: string;
-        };
-      }[];
-    };
-    experience: {
-      title: string;
-      items: {
-        title: string;
-        time: string;
-        details: string[];
-        projects?: {
-          title: string;
-          items: string[];
-        };
-        link?: {
-          url: string;
-          text: string;
-        };
-      }[];
-    };
-    courses: {
-      title: string;
-      items: {
-        title: string;
-        time: string;
-        institution: string;
-        certificate?: {
-          url: string;
-          code: string;
-        };
-      }[];
-    };
-    personalProjects: {
-      title: string;
-      items: {
-        title: string;
-        time: string;
-        role: string;
-        details: string[];
-        link?: {
-          url: string;
-          text: string;
-        };
-      }[];
-    };
-  };
+export interface Link {
+  url: string;
+  text: string;
 }
 
+export interface Job {
+  time: string;
+  title: string;
+  url?: string;
+  role?: string;
+  description?: string;
+  technologies?: string[];
+  projects?: { name: string; description: string }[];
+  link?: Link;
+}
+
+/** Fila de dos columnas: etiqueta a la izquierda, contenido a la derecha. */
+export interface Row {
+  label: string;
+  text?: string;
+  link?: Link;
+}
+
+export interface CVData {
+  lang: string;
+  pdf: { fileName: string; label: string };
+  name: string;
+  degree: string;
+  role: string;
+  image: { src: string; alt: string };
+  contact: { label: string; value: string; url?: string }[];
+  /** `lead` se muestra en negrita al principio del perfil. */
+  profile: { lead: string; text: string };
+  experience: { title: string; items: Job[] };
+  personalProjects: { title: string; items: Job[] };
+  skills: { title: string; items: Row[] };
+  education: { title: string; items: Job[] };
+  earlierExperience: { title: string; items: Job[] };
+  languages: { title: string; text: string };
+  links: { title: string; items: Row[] };
+}
+
+const image = "/assets/images/profile.webp";
+const finalProjectUrl = "PDFs/ProyectoFinal_ScarabinoMateo.pdf";
+const bootcampCertificateUrl = "PDFs/Certificado_RR.pdf";
+const hittTechnologies = ["React", "Next.js", "TypeScript", "Tailwind CSS", "Prisma", "PostgreSQL", "OpenAI", "Gemini"];
+const radiumTechnologies = ["TypeScript", "Node.js", "React", "Next.js", "PostgreSQL", "SQL Server", "MongoDB"];
+const profileLinks: Row[] = [
+  {
+    label: "LinkedIn",
+    link: { url: "https://www.linkedin.com/in/mateoscarabino", text: "linkedin.com/in/mateoscarabino" },
+  },
+  { label: "GitHub", link: { url: "https://github.com/matescarabino", text: "github.com/matescarabino" } },
+];
+
 export const cvDataEs: CVData = {
+  lang: "es",
+  pdf: { fileName: "CV-Scarabino.pdf", label: "Descargar CV en PDF" },
+  name: "Mateo Scarabino",
+  degree: "Ingeniero en Sistemas Informáticos",
+  role: "Desarrollador Web Full Stack",
+  image: { src: image, alt: "Foto de Mateo Scarabino" },
+  contact: [
+    { label: "Nacimiento", value: "24/03/1998" },
+    { label: "Ubicación", value: "Rosario, Argentina" },
+    { label: "Teléfono", value: "+54 341 325 4929", url: "tel:+543413254929" },
+    { label: "Email", value: "matescarabino@gmail.com", url: "mailto:matescarabino@gmail.com" },
+  ],
   profile: {
-    name: "Mateo Scarabino",
-    role: "Ingeniero en sistemas informáticos",
-    role2: "Desarrollador Web Full Stack",
-    birthDate: "24/03/1998",
-    location: "Rosario, Argentina.",
-    image: "/assets/images/profile.webp",
-    contact: {
-      email: "matescarabino@gmail.com",
-      phone: "341 3254929",
-      linkedin: "/mateoscarabino",
-      github: "/matescarabino",
-    },
-    technologies: [
-      "Javascript / Typescript",
-      "Node JS",
-      "React / Next.js",
-      "SQL / NoSQL",
-      "GIT / Github",
-      "Firebase / Supabase",
-      "IA para desarrollo",
-    ],
-    languages: [
+    lead: "Ingeniero en Sistemas Informáticos",
+    text: "con más de 4 años de experiencia como desarrollador web full stack. Llevo proyectos de punta a punta e integro IA en los productos y en mi forma de trabajar.",
+  },
+  experience: {
+    title: "Experiencia",
+    items: [
       {
-        name: "Ingles",
-        items: [
-          {
-            level: "(Alto)",
-            details: ["Reading/Listening/Writing"],
-          },
-          {
-            level: "(Medio)",
-            details: ["Speaking"],
-          },
+        time: "04/2026 – Actualidad",
+        title: "Rosental Inversiones – HITT Process",
+        url: "https://hittprocess.com",
+        role: "Tech Lead y Desarrollador Full Stack",
+        description:
+          "Referente técnico de una plataforma que releva los procesos de una empresa con entrevistas conducidas por IA y propone planes de acción.",
+        technologies: hittTechnologies,
+      },
+      {
+        time: "02/2023 – 02/2026",
+        title: "Radium Rocket – Software Factory",
+        url: "https://radiumrocket.com/",
+        role: "Desarrollador Web Full Stack",
+        description: "Más de 10 proyectos internos y para clientes, en frontend, backend y bases de datos.",
+        technologies: radiumTechnologies,
+        projects: [
+          { name: "Qira Pagos", description: "Billetera virtual y trading de granos" },
+          { name: "Qira Global", description: "Tienda virtual de agroinsumos" },
+          { name: "Aapresid", description: "Portal de noticias con backoffice" },
+          { name: "Newsreadeck", description: "Backend de una app iOS de noticias" },
+          { name: "Hedgit", description: "Asesoría de mercados agrícolas" },
+          { name: "Norpan", description: "Ecommerce mayorista" },
+          { name: "Realidad virtual", description: "Space Prison, La Económica y Fundemap" },
+          { name: "Gestión interna", description: "Radium Admin y Radium Accountancy" },
         ],
       },
     ],
   },
-  sections: {
-    profile: {
-      title: "Perfil Laboral",
-      content:
-        "Ingeniero en Sistemas Informáticos con más de 3 años de experiencia como desarrollador web fullstack, especializado y apasionado por el desarrollo backend. Cuento con capacidad para ejecutar proyectos end to end, desde el diseño y la planificación hasta la puesta en marcha e implementación. Me destaco por la resolución de problemas, la creatividad y la iniciativa para enfrentar desafíos técnicos. Busco proyectos que me desafíen técnicamente y me permitan seguir creciendo profesionalmente, aportando valor en equipos interdisciplinarios.",
-    },
-    education: {
-      title: "Formación Académica",
-      items: [
-        {
-          title: "Ingeniería en sistemas informáticos",
-          time: "2023 - Rosario, Argentina.",
-          institution: "Universidad Abierta Interamericana - UAI",
-          link: {
-            url: "PDFs/ProyectoFinal_ScarabinoMateo.pdf",
-            text: "Descargar Proyecto Final.",
-          },
-        },
-        {
-          title: "Bachiller en Ciencias Naturales",
-          time: "2015 - Rosario, Argentina.",
-          institution: "Colegio Stella Maris de Fisherton",
-        },
-      ],
-    },
-    experience: {
-      title: "Experiencia",
-      items: [
-        {
-          title: "Rosental Inversiones",
-          time: "Abril 2026 -  Actualidad",
-          details: [
-            "• Implementación de soluciones tecnológicas para optimizar procesos en múltiples áreas.",
-            "• Identificación de oportunidades de mejora y automatización en operaciones internas.",
-            "• Desarrollo de herramientas que incrementan la productividad y reducen errores operativos.",
-            "• Trabajo transversal con equipos de negocio para alinear tecnología con objetivos estratégicos.",
-            "• Impulso de iniciativas de transformación digital dentro de la organización.",
-          ],
-        },
-        {
-          title: "Radium Rocket - Software Factory",
-          time: "Febrero 2023 - Febrero 2026",
-          details: [
-            "Desarrollador Web Full Stack. Diseño, desarrollo y mantenimiento de múltiples proyectos internos y para clientes externos de diferentes industrias. Mi trabajo abarcó frontend, backend y bases de datos.",
-            "En total formé parte de más de 10 proyectos en rubros como ecommerce, fintech, agro, realidad virtual, noticias y gestión administrativa, utilizando principalmente <strong>TypeScript, Node.js, React, Next.js</strong> y bases de datos <strong>SQL (PostgreSQL, SQL Server)</strong> y <strong>NoSQL (MongoDB)</strong>.",
-          ],
-          projects: {
-            title: "Proyectos destacados",
-            items: [
-              "<strong>Qira Pagos</strong> – Billetera virtual y plataforma de trading de granos.",
-              "<strong>Qira Global</strong> – Tienda virtual de agroinsumos.",
-              "<strong>Aapresid</strong> – Portal de noticias y publicaciones con backoffice.",
-              "<strong>Proyectos VR</strong> – Backoffice para demos de realidad virtual. Space Prison, La Económica y Fundemap.",
-              "<strong>Newsreadeck</strong> – Backend para app iOS de noticias y landing page con Next.js.",
-              "<strong>Hedgit</strong> – Plataforma de asesoría de mercados agrícolas.",
-              "<strong>Norpan</strong> – Ecommerce mayorista.",
-              "<strong>Radium Admin</strong> – Gestión administrativa y RRHH.",
-              "<strong>Radium Accountancy</strong> – Aplicación contable interna.",
-            ],
-          },
-          link: {
-            url: "https://radiumrocket.com/",
-            text: "Más Información",
-          },
-        },
-        {
-          title: "Bootcamp - Radium Rocket",
-          time: "Agosto 2022 - Diciembre 2022",
-          details: [
-            "Become a Software Professional: Simulación de trabajo de desarrollo real. Meets diarias, clases y trabajo semanal en distintos lenguajes junto a empleados de la empresa.<br /><a href='PDFs/Certificado_RR.pdf' download target='new'>Descargar certificado</a>",
-          ],
-        },
-        {
-          title: "Minería Criptomonedas con GPUs",
-          time: "2018 - 2022",
-          details: [
-            "Encargado del armado y gestión integral de rigs de minería en entornos Linux. Responsable de evaluar y adquirir hardware, montar las estructuras físicas en oficina, instalar y configurar el software necesario, y asegurar el funcionamiento continuo de los equipos. Implementé sistemas de monitoreo y mantenimiento preventivo, además de configurar los procesos de cobro automático para clientes mediante billeteras virtuales.",
-          ],
-        },
-        {
-          title: "Servicio Técnico PC",
-          time: "2017 - 2021",
-          details: [
-            "Reparación PCs, instalación Windows, formateo, limpieza, mantenimiento preventivo, instalación programas, etc.",
-          ],
-        },
-      ],
-      
-    },
-    courses: {
-      title: "Cursos",
-      items: [
-        {
-          title: "Diplomatura en Programación Web Full stack",
-          time: "2021",
-          institution: "Universidad Tecnológica Nacional - UTN",
-          certificate: {
-            url: "http://elearning-total.com/campus/verificando_certificado.php",
-            code: "NUjxAGZp6E",
-          },
-        },
-        {
-          title: "React Js",
-          time: "2022",
-          institution: "CoderHouse",
-        },
-        {
-          title: "Javascript",
-          time: "2022",
-          institution: "CoderHouse",
-        },
-      ],
-    },
-    personalProjects: {
-      title: "Proyectos Personales",
-      items: [
-        {
-          title: "LaJuntada",
-          time: "Enero 2026 - Actualidad",
-          role: "Prompt Engineer y Product Builder con IA",
-          details: [
-            "Diseño y desarrollo de una aplicación <strong>mobile-first.</strong>",
-            "Definición integral del producto, incluyendo alcance funcional, arquitectura, modelo de datos y experiencia de usuario. Desarrollo del proyecto utilizando herramientas de IA para acelerar el proceso de implementación, iteración y validación técnica. Implementación con <strong>Next.js, Supabase, Firebase y PostgreSQL</strong>, con despliegue en <strong>Vercel</strong>.",
-            "Actualmente en etapa de testing y en proceso de revisión por Google para su publicación en Play Store.",
-          ],
-          link: {
-            url: "https://lajuntada.com",
-            text: "Ver app en funcionamiento",
-          },
-        },
-      ],
-    },
+  personalProjects: {
+    title: "Proyecto personal",
+    items: [
+      {
+        time: "2025 – Actualidad",
+        title: "LaJuntada",
+        url: "https://lajuntada.com",
+        role: "Producto propio, desarrollado con IA",
+        description:
+          "App para que grupos de amigos registren sus juntadas, con asistencias, fotos y rankings. En revisión para Play Store.",
+      },
+    ],
   },
+  skills: {
+    title: "Habilidades",
+    items: [
+      { label: "Frontend", text: "TypeScript, JavaScript, React, Next.js, Tailwind CSS, HTML, CSS" },
+      {
+        label: "Backend y datos",
+        text: "Node.js, API REST, Prisma, PostgreSQL, SQL Server, MongoDB, Supabase, Firebase",
+      },
+      { label: "Testing y DevOps", text: "Vitest, Playwright, Git, GitHub Actions, CI/CD, Vercel, Linux, Jira" },
+      {
+        label: "IA",
+        text: "Claude, Claude Code, OpenAI, Gemini, LLMs, MCP, agentes de IA, prompt engineering, Vercel AI SDK",
+      },
+    ],
+  },
+  education: {
+    title: "Formación y cursos",
+    items: [
+      {
+        time: "2023",
+        title: "Ingeniería en Sistemas Informáticos",
+        role: "Universidad Abierta Interamericana (UAI), Rosario",
+        description:
+          "Proyecto final: WorkLink, una plataforma web para encontrar y contratar profesionales de servicios, desde el plan de negocio hasta un prototipo funcional.",
+        link: { url: finalProjectUrl, text: "Ver proyecto final" },
+      },
+      {
+        time: "2022",
+        title: "React Js y JavaScript",
+        role: "CoderHouse",
+      },
+      {
+        time: "2021",
+        title: "Diplomatura en Programación Web Full Stack",
+        role: "Universidad Tecnológica Nacional (UTN)",
+      },
+      {
+        time: "2015",
+        title: "Bachiller en Ciencias Naturales",
+        role: "Colegio Stella Maris de Fisherton, Rosario",
+      },
+    ],
+  },
+  earlierExperience: {
+    title: "Experiencia anterior",
+    items: [
+      {
+        time: "08/2022 – 12/2022",
+        title: "Radium Rocket – Bootcamp",
+        description: "Simulación de trabajo real, con reuniones diarias, clases y desarrollo semanal en equipo.",
+        link: { url: bootcampCertificateUrl, text: "Ver certificado" },
+      },
+      {
+        time: "2018 – 2022",
+        title: "Minería de criptomonedas con GPUs",
+        description:
+          "Armado y gestión de equipos en Linux, con monitoreo, mantenimiento y cobro automático a clientes.",
+      },
+      {
+        time: "2017 – 2021",
+        title: "Servicio técnico de PC",
+        description: "Reparación, instalación de sistemas y mantenimiento.",
+      },
+    ],
+  },
+  languages: {
+    title: "Idiomas",
+    text: "Inglés: lectura, escucha y escritura, nivel alto. Conversación, nivel medio.",
+  },
+  links: { title: "Enlaces", items: profileLinks },
 };
 
 export const cvDataEn: CVData = {
+  lang: "en",
+  pdf: { fileName: "CV-Scarabino-EN.pdf", label: "Download CV as PDF" },
+  name: "Mateo Scarabino",
+  degree: "Information Systems Engineer",
+  role: "Full Stack Web Developer",
+  image: { src: image, alt: "Photo of Mateo Scarabino" },
+  contact: [
+    { label: "Date of birth", value: "24/03/1998" },
+    { label: "Location", value: "Rosario, Argentina" },
+    { label: "Phone", value: "+54 341 325 4929", url: "tel:+543413254929" },
+    { label: "Email", value: "matescarabino@gmail.com", url: "mailto:matescarabino@gmail.com" },
+  ],
   profile: {
-    name: "Mateo Scarabino",
-    role: "Information Systems Engineer",
-    role2: "Full Stack Web Developer",
-    birthDate: "24/03/1998",
-    location: "Rosario, Argentina.",
-    image: "/assets/images/profile.webp",
-    contact: {
-      email: "matescarabino@gmail.com",
-      phone: "+54 341 3254929",
-      linkedin: "/mateoscarabino",
-      github: "/matescarabino",
-    },
-    technologies: [
-      "Javascript / Typescript",
-      "Node JS",
-      "React / Next.js",
-      "SQL",
-      "MongoDB",
-      "GIT / Github",
-      "Firebase / Supabase",
-      "AI for development",
-    ],
-    languages: [
+    lead: "Information Systems Engineer",
+    text: "with over 4 years of experience as a full stack web developer. I take projects end to end and integrate AI into the products and into the way I work.",
+  },
+  experience: {
+    title: "Experience",
+    items: [
       {
-        name: "English",
-        items: [
-          {
-            level: "(Advanced)",
-            details: ["Reading/Listening/Writing"],
-          },
-          {
-            level: "(Intermediate)",
-            details: ["Speaking"],
-          },
+        time: "04/2026 – Present",
+        title: "Rosental Inversiones – HITT Process",
+        url: "https://hittprocess.com",
+        role: "Tech Lead and Full Stack Developer",
+        description:
+          "Technical point of reference for a platform that maps a company's processes through interviews led by AI and proposes action plans.",
+        technologies: hittTechnologies,
+      },
+      {
+        time: "02/2023 – 02/2026",
+        title: "Radium Rocket – Software Factory",
+        url: "https://radiumrocket.com/",
+        role: "Full Stack Web Developer",
+        description: "Over 10 internal and client projects, across frontend, backend and databases.",
+        technologies: radiumTechnologies,
+        projects: [
+          { name: "Qira Pagos", description: "Virtual wallet and grain trading" },
+          { name: "Qira Global", description: "Online store for farm supplies" },
+          { name: "Aapresid", description: "News portal with backoffice" },
+          { name: "Newsreadeck", description: "Backend for an iOS news app" },
+          { name: "Hedgit", description: "Agricultural market advisory" },
+          { name: "Norpan", description: "Wholesale ecommerce" },
+          { name: "Virtual reality", description: "Space Prison, La Económica and Fundemap" },
+          { name: "Internal management", description: "Radium Admin and Radium Accountancy" },
         ],
       },
     ],
   },
-  sections: {
-    profile: {
-      title: "Professional Profile",
-      content:
-        "Information Systems Engineer with 3 years of experience as a fullstack web developer, specialized and passionate about backend development. I stand out for problem solving, creativity and initiative to face technical challenges. I continually seek to learn and improve my skills to add value in interdisciplinary projects.",
-    },
-    education: {
-      title: "Education",
-      items: [
-        {
-          title: "Information Systems Engineering",
-          time: "2023 - Rosario, Argentina.",
-          institution: "Universidad Abierta Interamericana - UAI",
-          link: {
-            url: "PDFs/ProyectoFinal_ScarabinoMateo.pdf",
-            text: "Download Final Project.",
-          },
-        },
-        // {
-        //   title: "Bachelor in Natural Sciences",
-        //   time: "2015 - Rosario, Argentina.",
-        //   institution: "Colegio Stella Maris de Fisherton",
-        // },
-      ],
-    },
-    experience: {
-      title: "Experience",
-      items: [
-        {
-          title: "Radium Rocket - Software Factory",
-          time: "February 2023 - Present",
-          details: [
-            "Full Stack Web Developer. Design, development and maintenance of multiple internal projects and for external clients from different industries. My work covered frontend, backend and databases.",
-            "In total I was part of over 10 projects in areas such as ecommerce, fintech, agro, virtual reality, news and administrative management, mainly using <strong>TypeScript, Node.js, React</strong> and SQL databases <strong>(PostgreSQL, SQL Server)</strong> and <strong>NoSQL (MongoDB)</strong>.",
-          ],
-          projects: {
-            title: "Featured Projects",
-            items: [
-              "<strong>Qira Pagos</strong> – Virtual wallet and grain trading platform.",
-              "<strong>Qira Global</strong> – Agrosupplies virtual store.",
-              "<strong>Aapresid</strong> – News and publications portal with backoffice.",
-              "<strong>VR Projects</strong> – Space Prison, La Económica and Fundemap. Backoffice for virtual reality demos.",
-              "<strong>Newsreadeck</strong> – iOS news app and landing page with Next.js.",
-              "<strong>Hedgit</strong> – Agricultural market advisory platform.",
-              "<strong>Norpan</strong> – Wholesale Ecommerce.",
-              "<strong>Radium Admin</strong> – Administrative and HR management.",
-              "<strong>Radium Accountancy</strong> – Internal accounting application.",
-            ],
-          },
-          link: {
-            url: "https://radiumrocket.com/",
-            text: "More Information",
-          },
-        },
-        {
-          title: "Bootcamp - Radium Rocket",
-          time: "August 2022 - December 2022",
-          details: [
-            "Become a Software Professional: Real development job simulation. Daily meets, classes and weekly work in different languages together with company employees.<br /><a href='PDFs/Certificado_RR.pdf' download target='new'>Download Certificate</a>",
-          ],
-        },
-        {
-          title: "Cryptocurrency Mining with GPUs",
-          time: "2018 - 2022",
-          details: [
-            "In charge of assembly and integral management of mining rigs in Linux environments. Responsible for evaluating and acquiring hardware, assembling physical structures in office, installing and configuring necessary software, and ensuring continuous equipment operation. Implemented monitoring and preventive maintenance systems, as well as configuring automatic payment processes for clients via virtual wallets.",
-          ],
-        },
-        {
-          title: "PC Technical Service",
-          time: "2017 - 2021",
-          details: [
-            "PC Repair, Windows installation, formatting, cleaning, preventive maintenance, program installation, etc.",
-          ],
-        },
-      ],
-    },
-    courses: {
-      title: "Courses",
-      items: [
-        {
-          title: "Full Stack Web Programming Diploma",
-          time: "2021",
-          institution: "Universidad Tecnológica Nacional - UTN",
-          certificate: {
-            url: "http://elearning-total.com/campus/verificando_certificado.php",
-            code: "NUjxAGZp6E",
-          },
-        },
-        {
-          title: "React Js",
-          time: "2022",
-          institution: "CoderHouse",
-        },
-        {
-          title: "Javascript",
-          time: "2022",
-          institution: "CoderHouse",
-        },
-      ],
-    },
-    personalProjects: {
-      title: "Personal Projects",
-      items: [
-        {
-          title: "LaJuntada",
-          time: "2025 - Present",
-          role: "Prompt Engineer and AI Product Builder",
-          details: [
-            "Led end-to-end product planning: feature scope, architecture, data model and screen design.",
-            "Drove full development together with a development AI (Antigravity), defining prompts, iterations, technical validations and testing workflows.",
-            "Built the solution with a <strong>mobile-first</strong> approach using <strong>Next.js, Supabase, Firebase and PostgreSQL</strong>, and handled deployment on <strong>Vercel</strong>.",
-            "The project is currently in testing and under Google review for Play Store release.",
-          ],
-          link: {
-            url: "https://lajuntada.com",
-            text: "Live webapp",
-          },
-        },
-      ],
-    },
+  personalProjects: {
+    title: "Personal project",
+    items: [
+      {
+        time: "2025 – Present",
+        title: "LaJuntada",
+        url: "https://lajuntada.com",
+        role: "My own product, built with AI",
+        description:
+          "App for groups of friends to log their get-togethers, with attendance, photos and rankings. Under review for the Play Store.",
+      },
+    ],
   },
+  skills: {
+    title: "Skills",
+    items: [
+      { label: "Frontend", text: "TypeScript, JavaScript, React, Next.js, Tailwind CSS, HTML, CSS" },
+      {
+        label: "Backend and data",
+        text: "Node.js, REST APIs, Prisma, PostgreSQL, SQL Server, MongoDB, Supabase, Firebase",
+      },
+      { label: "Testing, DevOps", text: "Vitest, Playwright, Git, GitHub Actions, CI/CD, Vercel, Linux, Jira" },
+      {
+        label: "AI",
+        text: "Claude, Claude Code, OpenAI, Gemini, LLMs, MCP, AI agents, prompt engineering, Vercel AI SDK",
+      },
+    ],
+  },
+  education: {
+    title: "Education and courses",
+    items: [
+      {
+        time: "2023",
+        title: "Information Systems Engineering",
+        role: "Universidad Abierta Interamericana (UAI), Rosario",
+        description:
+          "Final project: WorkLink, a web platform to find and hire service professionals, from the business plan to a working prototype.",
+        link: { url: finalProjectUrl, text: "View final project" },
+      },
+      {
+        time: "2022",
+        title: "React Js and JavaScript",
+        role: "CoderHouse",
+      },
+      {
+        time: "2021",
+        title: "Diploma in Full Stack Web Programming",
+        role: "Universidad Tecnológica Nacional (UTN)",
+      },
+    ],
+  },
+  earlierExperience: {
+    title: "Earlier experience",
+    items: [
+      {
+        time: "08/2022 – 12/2022",
+        title: "Radium Rocket – Bootcamp",
+        description: "Real job simulation, with daily meetings, classes and weekly team development.",
+        link: { url: bootcampCertificateUrl, text: "View certificate" },
+      },
+      {
+        time: "2018 – 2022",
+        title: "Cryptocurrency mining with GPUs",
+        description: "Built and managed Linux rigs, with monitoring, maintenance and automatic client payments.",
+      },
+      {
+        time: "2017 – 2021",
+        title: "PC technical service",
+        description: "Repairs, system installation and maintenance.",
+      },
+    ],
+  },
+  languages: {
+    title: "Languages",
+    text: "English: advanced reading, listening and writing. Intermediate speaking.",
+  },
+  links: { title: "Links", items: profileLinks },
 };

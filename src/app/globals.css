@@ -3,536 +3,370 @@
 @tailwind utilities;
 
 :root {
-    --foreground-rgb: 0, 0, 0;
-    --background-start-rgb: 214, 219, 220;
-    --background-end-rgb: 255, 255, 255;
+    --blue: #155db1;
+    --blue-dark: #114a8e;
+    --blue-light: #e8f0fa;
+    --text: #1b222c;
+    --muted: #556070;
+    --line: #d5dfeb;
+    --label-width: 140px;
 }
 
-@media (prefers-color-scheme: dark) {
-    :root {
-        --foreground-rgb: 255, 255, 255;
-        --background-start-rgb: 0, 0, 0;
-        --background-end-rgb: 0, 0, 0;
-    }
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
 }
 
 body {
-    font-family: "Roboto", sans-serif;
-    color: #545E6C;
+    margin: 0;
     background: #f5f5f5;
-    font-size: 13px;
+    color: var(--text);
+    font-family: "IBM Plex Sans", Arial, sans-serif;
+    font-size: 13.4px;
+    line-height: 1.45;
+    /* Evita que algunos lectores de PDF peguen las palabras entre sí. */
+    word-spacing: 0.06em;
     -webkit-font-smoothing: antialiased;
-    -moz-osx-font-smoothing: grayscale;
 }
 
 h1,
 h2,
 h3,
-h4,
-h5,
-h6 {
-    font-weight: 700;
+p {
+    margin: 0;
+}
+
+strong {
+    font-weight: 600;
 }
 
 a {
-    color: #2196f3;
+    color: inherit;
     text-decoration: none;
 }
 
 a:hover {
     text-decoration: underline;
-    color: #2196f3;
-    transition: all 0.4s ease-in-out;
 }
 
-a:focus {
+.link {
+    color: var(--blue);
+    font-weight: 500;
+}
+
+.page {
+    max-width: 794px;
+    margin: 0 auto;
+}
+
+.pdf-bar {
+    padding: 12px 0;
+    text-align: right;
+}
+
+.pdf-button {
+    display: inline-block;
+    padding: 8px 18px;
+    border-radius: 999px;
+    background: var(--blue);
+    color: #fff;
+    font-weight: 600;
+}
+
+.pdf-button:hover {
+    background: var(--blue-dark);
     text-decoration: none;
 }
 
-p {
+.cv {
+    margin-bottom: 32px;
+    background: #fff;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+/* Encabezado */
+
+.header {
+    background: var(--blue);
+    color: #fff;
+}
+
+.header-main {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 28px;
+    padding: 22px 56px 18px;
+}
+
+.name {
+    font-size: 44px;
+    line-height: 1.05;
+    font-weight: 700;
+    letter-spacing: -0.015em;
+    word-spacing: 0.1em;
+}
+
+.degree {
+    margin-top: 8px;
+    font-size: 19px;
+    line-height: 1.3;
+    font-weight: 600;
+}
+
+.role {
+    margin-top: 1px;
+    color: #dbe8f8;
+    font-size: 17px;
+    line-height: 1.35;
+}
+
+.photo {
+    flex: none;
+    width: 124px;
+    height: 124px;
+    border: 4px solid #fff;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.contact {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 8px 20px;
+    padding: 9px 56px 10px;
+    background: var(--blue-dark);
+}
+
+.contact-label {
+    color: #cfe0f5;
+    font-size: 11.6px;
+    line-height: 1.35;
+}
+
+.contact-value {
+    font-weight: 600;
+    line-height: 1.4;
+    white-space: nowrap;
+}
+
+/* Contenido */
+
+.content {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+    padding: 20px 46px 0;
+}
+
+.sheet:last-child .content {
+    gap: 32px;
+    padding: 32px 46px 48px;
+}
+
+.profile {
+    padding: 0 10px;
+    font-size: 14.6px;
+}
+
+.section-title {
+    margin-bottom: 12px;
+    padding: 3px 10px;
+    background: var(--blue-light);
+    color: var(--blue);
+    font-size: 15px;
+    line-height: 1.35;
+    font-weight: 600;
+}
+
+.job {
+    display: grid;
+    grid-template-columns: var(--label-width) minmax(0, 1fr);
+    margin: 0 10px;
+}
+
+.sheet:first-child .job + .job {
+    margin-top: 16px;
+    padding-top: 16px;
+    border-top: 1px solid var(--line);
+}
+
+.sheet:last-child .job + .job {
+    margin-top: 18px;
+}
+
+.time {
+    color: var(--muted);
+    font-size: 12.6px;
+}
+
+.job .time {
+    margin-top: 3px;
+}
+
+.job-title {
+    font-size: 17.5px;
+    line-height: 1.25;
+    font-weight: 600;
+}
+
+.sheet:last-child .job-title {
+    font-size: 16px;
+}
+
+.job-role {
+    margin-top: 2px;
+    color: var(--blue);
+}
+
+.job-description {
+    margin-top: 7px;
     line-height: 1.5;
 }
 
-.wrapper {
-    background: #fff;
-    max-width: 960px;
-    margin: 0 auto;
-    position: relative;
-    box-shadow: 0px 2px 4px rgba(0, 0, 0, 0.1);
-    display: flex;
-    flex-direction: row-reverse;
-    min-height: 100vh;
+.sheet:last-child .job-description {
+    margin-top: 3px;
 }
 
-.sidebar-wrapper {
-    background: #155db1;
-    width: 250px;
-    color: #fff;
-    flex-shrink: 0;
+.job-technologies {
+    margin-top: 7px;
+    color: var(--muted);
+    font-size: 12.8px;
 }
 
-.sidebar-wrapper a {
-    color: #fff;
+.projects {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 9px 24px;
+    margin-top: 11px;
 }
 
-.sidebar-wrapper .profile-container {
-    padding: 30px;
-    background: rgba(0, 0, 0, 0.2);
-    text-align: center;
-    color: #fff;
-}
-
-.sidebar-wrapper .name {
-    font-size: 32px;
-    font-weight: 900;
-    margin-top: 0;
-    margin-bottom: 10px;
-}
-
-.sidebar-wrapper .tagline {
-    color: rgba(255, 255, 255, 0.6);
-    font-size: 16px;
-    font-weight: 400;
-    margin-top: 0;
-    margin-bottom: 10px;
-}
-
-.sidebar-wrapper .profile {
-    margin-bottom: 15px;
-    width: 100%;
-    text-align: center;
-    border-radius: 50%;
-    border: 8px solid #0c3c72;
-}
-
-
-
-.sidebar-wrapper .container-block {
-    padding: 30px;
-}
-
-.sidebar-wrapper .container-block-title {
-    text-transform: uppercase;
-    font-size: 16px;
-    font-weight: 700;
-    margin-top: 0;
-    margin-bottom: 15px;
-    color: #fff;
-}
-
-.sidebar-wrapper .languages-container .lang-desc {
-    color: rgba(255, 255, 255, 0.6);
-}
-
-.sidebar-wrapper .interests-list {
-    margin-bottom: 0;
-    padding-left: 15px;
-    list-style-position: outside;
-}
-
-.sidebar-wrapper .interests-list li {
-    margin-bottom: 0px;
-    color: #fff;
-    margin-left: 0;
-    padding-left: 15px;
-    text-indent: -15px;
-}
-
-.sidebar-wrapper .interests-list li::marker {
-    margin-right: 50px;
-}
-
-.sidebar-wrapper .interests-list li:last-child {
-    margin-bottom: 0;
-}
-
-.main-wrapper {
-    background: #fff;
-    padding: 60px;
-    flex-grow: 1;
-}
-
-.main-wrapper .section-title {
-    text-transform: uppercase;
-    font-size: 20px;
+.project-name {
     font-weight: 500;
-    color: #155db1;
-    position: relative;
-    margin-top: 0;
-    margin-bottom: 10px;
-    display: flex;
-    align-items: center;
+    line-height: 1.35;
 }
 
-.main-wrapper .section-title .icon-holder {
-    width: 30px;
-    height: 30px;
-    margin-right: 8px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: #fff;
-    border-radius: 50%;
-    background: #155db1;
-    text-align: center;
-    font-size: 16px;
+.project-description {
+    color: var(--muted);
+    font-size: 12.8px;
+    line-height: 1.4;
 }
 
-.main-wrapper .section-title .icon-holder .svg-inline--fa {
-    font-size: 14px;
+.rows {
+    display: grid;
+    gap: 4px;
 }
 
-.main-wrapper .section {
-    margin-bottom: 40px;
+.sheet:last-child .rows {
+    gap: 8px;
 }
 
-.main-wrapper .experiences-section .item {
-    margin-bottom: 30px;
+.row {
+    display: grid;
+    grid-template-columns: var(--label-width) minmax(0, 1fr);
+    padding: 0 10px;
 }
 
-.main-wrapper .upper-row {
-    position: relative;
-    overflow: hidden;
-    margin-bottom: 2px;
+.languages {
+    padding: 0 10px;
 }
 
-.main-wrapper .job-title {
-    color: #3F4650;
-    font-size: 16px;
-    margin-top: 0;
-    margin-bottom: 0;
-    font-weight: 500;
+/* La web es la misma hoja del PDF, ampliada en pantallas grandes. */
+@media screen and (min-width: 1000px) {
+    .page {
+        zoom: 1.2;
+    }
 }
 
-.main-wrapper .time {
-    position: absolute;
-    right: 0;
-    top: 0;
-    color: #97AAC3;
+@media screen and (max-width: 640px) {
+    body {
+        font-size: 15px;
+    }
+
+    .pdf-bar {
+        padding: 12px 16px;
+    }
+
+    .header-main {
+        flex-direction: column-reverse;
+        align-items: flex-start;
+        gap: 16px;
+        padding: 24px 20px 20px;
+    }
+
+    .name {
+        font-size: 36px;
+    }
+
+    .contact {
+        justify-content: flex-start;
+        gap: 10px 28px;
+        padding: 12px 20px 14px;
+    }
+
+    .content,
+    .sheet:last-child .content {
+        padding-right: 10px;
+        padding-left: 10px;
+    }
+
+    .job,
+    .row {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .projects {
+        grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    }
+
+    .time,
+    .job-technologies,
+    .project-description,
+    .contact-label {
+        font-size: 14px;
+    }
 }
 
-.main-wrapper .company {
-    margin-bottom: 10px;
-    color: #6d88ab;
-}
-
-
-
-.main-wrapper .experiences-section .details ul li {
-    margin-top: 8px;
-    margin-bottom: 8px;
-}
-
-.contact-container a {
-    margin-left: 5px;
-    margin-bottom: 5px;
-}
-
-.contact-container div {
-    margin-bottom: 5px;
-}
-
-.contact-container i {
-    font-size: 5em;
-}
-
-.print-button {
-    position: fixed;
-    top: 10px;
-    right: 10px;
-    z-index: 9999;
-    border: 1px solid #155db1;
-    border-radius: 999px;
-    background: #fff;
-    color: #155db1;
-    padding: 8px 14px;
-    font-size: 12px;
-    font-weight: 700;
-    cursor: pointer;
-    opacity: 0.1;
-    transition: opacity 0.2s ease-in-out;
-}
-
-.print-button:hover,
-.print-button:focus {
-    opacity: 1;
-}
-
-body.pdf-export {
-    margin: 0;
-    background: #fff;
-    font-size: 11px;
-    -webkit-print-color-adjust: exact;
-    print-color-adjust: exact;
-}
-
-body.pdf-export h1 {
-    font-size: 21px;
-    margin-bottom: 5px;
-}
-
-body.pdf-export h2 {
-    font-size: 15px;
-    margin-bottom: 5px;
-}
-
-body.pdf-export h3 {
-    font-size: 13px;
-    margin-bottom: 2px;
-}
-
-body.pdf-export p,
-body.pdf-export li {
-    line-height: 1.2;
-}
-
-body.pdf-export .wrapper {
-    box-shadow: none;
-    max-width: none;
-    width: calc(210mm + 1px);
-    margin: 0;
-    min-height: 297mm;
-    display: flex;
-    flex-direction: row-reverse;
-    background: #fff;
-    overflow: hidden;
-}
-
-body.pdf-export .sidebar-wrapper {
-    background: #155db1;
-    width: 54mm;
-    flex-shrink: 0;
-}
-
-body.pdf-export .sidebar-wrapper .profile-container,
-body.pdf-export .sidebar-wrapper .container-block {
-    padding: 12px;
-}
-
-body.pdf-export .sidebar-wrapper .profile {
-    width: 35mm;
-    height: 35mm;
-    border-width: 4px;
-}
-
-body.pdf-export .sidebar-wrapper .container-block-title {
-    margin-bottom: 5px;
-}
-
-body.pdf-export .sidebar-wrapper .interests-list li {
-    margin-bottom: 2px;
-}
-
-body.pdf-export .main-wrapper {
-    padding: 12mm 10mm;
-    flex-grow: 1;
-    background: #fff;
-}
-
-body.pdf-export .main-wrapper .section {
-    margin-bottom: 15px;
-}
-
-body.pdf-export .main-wrapper .section-title {
-    font-size: 14px;
-    margin-bottom: 5px;
-}
-
-body.pdf-export .main-wrapper .experiences-section .item {
-    margin-bottom: 10px;
-}
-
-body.pdf-export .main-wrapper .experiences-section .details ul li {
-    margin-top: 2px;
-    margin-bottom: 2px;
-}
-
-body.pdf-export .main-wrapper .upper-row {
-    position: relative;
-    margin-bottom: 2px;
-}
-
-body.pdf-export .main-wrapper .time {
-    position: absolute;
-    right: 0;
-    top: 0;
-    margin-top: 0;
-    color: #97AAC3;
-    font-size: 11px;
-}
-
-body.pdf-export .section,
-body.pdf-export .item {
-    break-inside: avoid-page;
-}
-
-body.pdf-export .personal-projects-section {
-    break-before: auto;
-}
-
-body.pdf-export .print-button {
-    display: none;
-}
-
-body.pdf-export a {
-    text-decoration: none;
-    color: #2196f3;
-}
-
-body.pdf-export .contact-container a {
-    color: #fff;
-}
-
+/*
+ * El PDF usa el mismo diseño que la web. Acá solo se define el corte de hojas:
+ * si el contenido no entra en una, el build falla (scripts/generate-pdf.mjs).
+ */
 @media print {
     @page {
         size: A4 portrait;
-        margin: 10mm;
+        margin: 0;
+    }
+
+    html {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
     }
 
     body {
-        -webkit-print-color-adjust: exact !important;
-        print-color-adjust: exact !important;
-        background: #fff;
-        font-size: 11px;
+        background: none;
     }
 
-    h1 {
-        font-size: 21px !important;
-        margin-bottom: 5px !important;
+    .pdf-bar {
+        display: none;
     }
 
-    h2 {
-        font-size: 15px !important;
-        margin-bottom: 5px !important;
-    }
-
-    h3 {
-        font-size: 13px !important;
-        margin-bottom: 2px !important;
-    }
-
-    p,
-    li {
-        line-height: 1.2 !important;
-    }
-
-    .wrapper {
-        box-shadow: none;
+    .page {
         max-width: none;
-        width: 190mm;
+    }
+
+    .cv {
         margin: 0;
-        min-height: 277mm;
-        display: flex;
-        flex-direction: row-reverse;
-        background: #fff !important;
-        -webkit-print-color-adjust: exact !important;
-        print-color-adjust: exact !important;
+        box-shadow: none;
     }
 
-    .sidebar-wrapper {
-        background: #155db1 !important;
-        height: auto;
-        min-height: auto !important;
-        width: 54mm;
-        flex-shrink: 0;
+    .sheet {
+        height: 296.9mm;
     }
 
-    .sidebar-wrapper .profile-container {
-        padding: 12px !important;
-    }
-
-    .sidebar-wrapper .profile {
-        width: 35mm !important;
-        height: 35mm !important;
-        border-width: 4px !important;
-    }
-
-    .sidebar-wrapper .container-block {
-        padding: 12px !important;
-    }
-
-    .sidebar-wrapper .container-block-title {
-        margin-bottom: 5px !important;
-    }
-
-    .sidebar-wrapper .interests-list li {
-        margin-bottom: 2px !important;
-    }
-
-    .main-wrapper {
-        padding: 12mm 10mm !important;
-        flex-grow: 1;
-        background: #fff !important;
-    }
-
-    .main-wrapper .section {
-        margin-bottom: 15px !important;
-    }
-
-    .main-wrapper .section-title {
-        font-size: 14px !important;
-        margin-bottom: 5px !important;
-    }
-
-    .main-wrapper .section-title .icon-holder {
-        width: 24px !important;
-        height: 24px !important;
-        font-size: 12px !important;
-        display: flex !important;
-        align-items: center !important;
-        justify-content: center !important;
-    }
-
-    .main-wrapper .section-title .icon-holder svg,
-    .main-wrapper .section-title .icon-holder i {
-        font-size: 12px !important;
-        width: 12px !important;
-        height: 12px !important;
-    }
-
-    .main-wrapper .experiences-section .item {
-        margin-bottom: 10px !important;
-    }
-
-    .main-wrapper .experiences-section .details ul li {
-        margin-top: 2px !important;
-        margin-bottom: 2px !important;
-    }
-
-    .print-button {
-        display: none !important;
-    }
-
-    .main-wrapper .upper-row {
-        position: relative !important;
-        margin-bottom: 2px !important;
-    }
-
-    .main-wrapper .time {
-        position: absolute !important;
-        right: 0 !important;
-        top: 0 !important;
-        display: block !important;
-        margin-top: 0 !important;
-        color: #97AAC3 !important;
-        font-size: 11px !important;
-    }
-
-    .section,
-    .item {
-        break-inside: avoid-page;
-    }
-
-    .personal-projects-section {
+    .sheet + .sheet {
         break-before: page;
-    }
-
-    a {
-        text-decoration: none !important;
-        color: #2196f3 !important;
-    }
-
-    .contact-container a {
-        color: #fff !important;
+        border-top: 18px solid var(--blue);
     }
 }
